@@ -90,28 +90,17 @@ module "database_server" {
 # SSH into your Proxmox server and run:
 
 # Download Ubuntu cloud image
-wget https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64.img
+wget https://cloud.debian.org/images/cloud/bookworm/latest/debian-12-genericcloud-amd64.qcow2
 
-# Create a VM
-qm create 9000 --name ubuntu-cloud --memory 2048 --net0 virtio,bridge=vmbr0
+# Create a new VM with ID **9000**
+qm create 9000 --name debian12-cloudinit
 
-# Import the disk
-qm importdisk 9000 jammy-server-cloudimg-amd64.img local-lvm
+# Import the downloaded image into the newly created VM:
+qm set 9000 --scsi0 local-lvm:0,import-from=/root/debian-12-genericcloud-amd64.qcow2
 
-# Attach the disk
-qm set 9000 --scsihw virtio-scsi-pci --scsi0 local-lvm:vm-9000-disk-0
-
-# Add Cloud-Init drive
-qm set 9000 --ide2 local-lvm:cloudinit
-
-# Set boot order
-qm set 9000 --boot c --bootdisk scsi0
-
-# Add serial console
-qm set 9000 --serial0 socket --vga serial0
-
-# Convert to template
+# Convert the VM to a template:
 qm template 9000
+
 ```
 </details>
 
@@ -204,39 +193,6 @@ terraform-proxmox-vm/
     └── kubernetes-cluster/
 ```
 
-## 🚀 Publishing to Terraform Registry
-
-### Repository Setup
-
-1. **Repository name must be**: `terraform-proxmox-vm`
-   - Format: `terraform-<PROVIDER>-<NAME>`
-
-2. **Create a release**:
-   ```bash
-   git tag -a v1.0.0 -m "Initial release"
-   git push origin v1.0.0
-   ```
-
-3. **Publish to registry**:
-   - Go to https://registry.terraform.io/
-   - Sign in with GitHub
-   - Click "Publish" → "Module"
-   - Select your repository
-
-### Using from Terraform Registry
-
-Once published, users can reference your module:
-
-```hcl
-module "my_vm" {
-  source  = "YOUR_USERNAME/proxmox-vm/proxmox"
-  version = "1.0.0"
-
-  name        = "web-server"
-  target_node = "pve"
-  # ... other variables
-}
-```
 
 ## 🔍 Troubleshooting
 
