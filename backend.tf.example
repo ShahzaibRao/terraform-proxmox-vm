@@ -1,0 +1,121 @@
+# ============================================================================
+# Terraform Backend Configuration (OPTIONAL)
+# ============================================================================
+# This file contains examples for configuring remote state storage.
+# By default, Terraform uses local state (terraform.tfstate file).
+# 
+# For team collaboration or production use, consider using a remote backend.
+# 
+# To use a backend:
+# 1. Uncomment and configure ONE of the examples below
+# 2. Rename this file to 'backend.tf'
+# 3. Run 'terraform init' to initialize the backend
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# Option 1: Local Backend (Default - No configuration needed)
+# ----------------------------------------------------------------------------
+# State is stored locally in terraform.tfstate file
+# Good for: Single user, testing, learning
+# No configuration required - this is the default behavior
+
+# ----------------------------------------------------------------------------
+# Option 2: Cloudflare R2 (S3-Compatible)
+# ----------------------------------------------------------------------------
+# Uncomment the block below to use Cloudflare R2 for state storage
+
+# terraform {
+#   backend "s3" {
+#     bucket                      = "terraform-state"
+#     key                         = "proxmox/terraform.tfstate"
+#     region                      = "auto"
+#     skip_credentials_validation = true
+#     skip_metadata_api_check     = true
+#     skip_region_validation      = true
+#     skip_requesting_account_id  = true
+#     skip_s3_checksum            = true
+#     use_path_style              = true
+# 
+#     # Replace with your R2 endpoint
+#     endpoints = {
+#       s3 = "https://YOUR_ACCOUNT_ID.r2.cloudflarestorage.com"
+#     }
+#   }
+# }
+#
+# Set credentials via environment variables:
+# export AWS_ACCESS_KEY_ID="your-r2-access-key"
+# export AWS_SECRET_ACCESS_KEY="your-r2-secret-key"
+
+# ----------------------------------------------------------------------------
+# Option 3: AWS S3
+# ----------------------------------------------------------------------------
+# Uncomment the block below to use AWS S3 for state storage
+
+# terraform {
+#   backend "s3" {
+#     bucket = "my-terraform-state-bucket"
+#     key    = "proxmox/terraform.tfstate"
+#     region = "us-east-1"
+#     
+#     # Optional: Enable state locking with DynamoDB
+#     dynamodb_table = "terraform-state-lock"
+#     encrypt        = true
+#   }
+# }
+#
+# Set credentials via AWS CLI or environment variables:
+# export AWS_ACCESS_KEY_ID="your-access-key"
+# export AWS_SECRET_ACCESS_KEY="your-secret-key"
+
+# ----------------------------------------------------------------------------
+# Option 4: Terraform Cloud
+# ----------------------------------------------------------------------------
+# Uncomment the block below to use Terraform Cloud
+
+# terraform {
+#   cloud {
+#     organization = "your-organization-name"
+#     
+#     workspaces {
+#       name = "proxmox-vms"
+#     }
+#   }
+# }
+#
+# Login with: terraform login
+
+# ----------------------------------------------------------------------------
+# Option 5: Azure Storage
+# ----------------------------------------------------------------------------
+# Uncomment the block below to use Azure Storage
+
+# terraform {
+#   backend "azurerm" {
+#     resource_group_name  = "terraform-state-rg"
+#     storage_account_name = "tfstatestorage"
+#     container_name       = "tfstate"
+#     key                  = "proxmox.terraform.tfstate"
+#   }
+# }
+
+# ----------------------------------------------------------------------------
+# Option 6: Google Cloud Storage
+# ----------------------------------------------------------------------------
+# Uncomment the block below to use GCS
+
+# terraform {
+#   backend "gcs" {
+#     bucket = "my-terraform-state-bucket"
+#     prefix = "proxmox"
+#   }
+# }
+
+# ----------------------------------------------------------------------------
+# Notes:
+# ----------------------------------------------------------------------------
+# 1. Never commit backend credentials to version control
+# 2. Use environment variables or credential files for authentication
+# 3. Enable encryption for sensitive state data
+# 4. Consider state locking to prevent concurrent modifications
+# 5. Regularly backup your state file

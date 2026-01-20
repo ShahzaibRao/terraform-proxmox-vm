@@ -1,0 +1,65 @@
+# Local .terraform directories
+**/.terraform/*
+
+# .tfstate files
+*.tfstate
+*.tfstate.*
+
+# Crash log files
+crash.log
+crash.*.log
+
+# Exclude all .tfvars files, which are likely to contain sensitive data, such as
+# password, private keys, and other secrets. These should not be part of version 
+# control as they are data sensitive.
+*.tfvars
+*.tfvars.json
+
+# EXCEPT example files - these should be committed
+!*.tfvars.example
+!examples/**/*.tfvars
+
+# Ignore backend configuration (may contain sensitive endpoints/credentials)
+backend.tf
+
+# EXCEPT example backend configuration
+!backend.tf.example
+
+# Ignore override files as they are usually used for local development and contain
+# sensitive data.
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Include override files you do wish to add to version control using negated pattern
+# !example_override.tf
+
+# Include tfplan files to ignore the plan output of command: terraform plan -out=tfplan
+# .tfplan files are often used to share a proposed infrastructure change with a team 
+# before applying it. They may contain sensitive information.
+*.tfplan
+tfplan
+
+# Ignore generated Ansible inventory (contains IP addresses)
+inventory.ini
+
+# Ignore lock file (can be regenerated)
+.terraform.lock.hcl
+
+# Ignore SSH keys
+*.pem
+*.key
+id_rsa*
+
+# OS specific files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE specific files
+.vscode/
+.idea/
+*.iml

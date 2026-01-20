@@ -1,0 +1,136 @@
+# ============================================================================
+# Terraform Variables Configuration Example
+# ============================================================================
+# Copy this file to 'terraform.tfvars' and update with your actual values
+# Command: cp terraform.tfvars.example terraform.tfvars
+# ============================================================================
+
+# ----------------------------------------------------------------------------
+# Proxmox Connection Settings
+# ----------------------------------------------------------------------------
+# The URL of your Proxmox server API endpoint
+proxmox_api_url = "https://192.168.1.100:8006/api2/json"
+
+# Proxmox username (format: user@pam or user@pve)
+proxmox_user = "root@pam"
+
+# Proxmox password (consider using environment variables for security)
+# Alternative: export TF_VAR_proxmox_password="your-password"
+proxmox_password = "your-proxmox-password"
+
+# ----------------------------------------------------------------------------
+# SSH Configuration
+# ----------------------------------------------------------------------------
+# Default SSH user for VMs (will be created via cloud-init)
+ssh_user = "admin"
+
+# SSH password for the user
+# Alternative: export TF_VAR_ssh_password="your-ssh-password"
+ssh_password = "your-ssh-password"
+
+# SSH public key(s) for passwordless authentication (recommended)
+# You can add multiple keys separated by newlines
+ssh_keys = <<-EOT
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC... user@hostname
+EOT
+
+# ----------------------------------------------------------------------------
+# Virtual Machine Configurations
+# ----------------------------------------------------------------------------
+# Define your VMs here. Each VM is a map entry with its configuration.
+# The key (e.g., "vm-01") becomes the VM name in Proxmox.
+
+# Example 1: Single VM
+# vms = {
+#   "web-server" = {
+#     node       = "pve"           # Proxmox node name
+#     cores      = 2               # Number of CPU cores
+#     memory     = 2048            # RAM in MB
+#     disk_size  = "20G"           # Disk size (G for GB)
+#     ip_address = "192.168.2.10"  # Static IP address
+#   }
+# }
+
+# Example 2: Multiple VMs with different configurations
+# vms = {
+#   "web-01" = {
+#     node       = "pve"
+#     cores      = 2
+#     memory     = 4096
+#     disk_size  = "30G"
+#     ip_address = "192.168.2.10"
+#   }
+#   "db-01" = {
+#     node       = "pve"
+#     cores      = 4
+#     memory     = 8192
+#     disk_size  = "100G"
+#     ip_address = "192.168.2.11"
+#   }
+#   "app-01" = {
+#     node       = "pve"
+#     cores      = 2
+#     memory     = 4096
+#     disk_size  = "50G"
+#     ip_address = "192.168.2.12"
+#   }
+# }
+
+# Example 3: Kubernetes Cluster (3 masters + 3 workers)
+# Note: Names starting with "master" or "worker" will be grouped in Ansible inventory
+vms = {
+  "master-01" = {
+    node       = "pve"
+    cores      = 2
+    memory     = 4096
+    disk_size  = "40G"
+    ip_address = "192.168.2.10"
+  }
+  "master-02" = {
+    node       = "pve"
+    cores      = 2
+    memory     = 4096
+    disk_size  = "40G"
+    ip_address = "192.168.2.11"
+  }
+  "master-03" = {
+    node       = "pve"
+    cores      = 2
+    memory     = 4096
+    disk_size  = "40G"
+    ip_address = "192.168.2.12"
+  }
+  "worker-01" = {
+    node       = "pve"
+    cores      = 4
+    memory     = 8192
+    disk_size  = "80G"
+    ip_address = "192.168.2.20"
+  }
+  "worker-02" = {
+    node       = "pve"
+    cores      = 4
+    memory     = 8192
+    disk_size  = "80G"
+    ip_address = "192.168.2.21"
+  }
+  "worker-03" = {
+    node       = "pve"
+    cores      = 4
+    memory     = 8192
+    disk_size  = "80G"
+    ip_address = "192.168.2.22"
+  }
+}
+
+# ----------------------------------------------------------------------------
+# Notes:
+# ----------------------------------------------------------------------------
+# 1. IP addresses should be in your network range and not conflict with DHCP
+# 2. Default gateway is 192.168.2.1 (configurable in module variables)
+# 3. VMs are cloned from "ubuntu-cloud" template (must exist in Proxmox)
+# 4. Storage pool is "local-lvm" by default (configurable in module)
+# 5. Network bridge is "vmbr0" by default (configurable in module)
+# 6. For security, consider using environment variables for passwords:
+#    export TF_VAR_proxmox_password="your-password"
+#    export TF_VAR_ssh_password="your-password"
