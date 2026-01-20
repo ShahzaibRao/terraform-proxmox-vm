@@ -14,7 +14,8 @@ resource "proxmox_vm_qemu" "vm" {
   # Cloud-init configuration
   os_type      = "cloud-init"
   ciupgrade    = true
-  searchdomain = " "
+  searchdomain = "local"
+  nameserver   = "8.8.8.8 8.8.4.4"
   ipconfig0    = "ip=${var.ip_address}/24,gw=${var.gateway}"
   skip_ipv6    = true
   ciuser       = var.ssh_user
