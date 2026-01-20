@@ -21,7 +21,7 @@ A Terraform module for deploying virtual machines on Proxmox with cloud-init sup
 
 ```hcl
 module "my_vm" {
-  source = "github.com/YOUR_USERNAME/terraform-proxmox-vm"
+  source = "github.com/ShahzaibRao/terraform-proxmox-vm"
 
   name        = "web-server"
   target_node = "pve"
@@ -40,7 +40,7 @@ module "my_vm" {
 
 ```hcl
 module "web_server" {
-  source = "github.com/YOUR_USERNAME/terraform-proxmox-vm"
+  source = "github.com/ShahzaibRao/terraform-proxmox-vm"
 
   name        = "web-01"
   target_node = "pve"
@@ -55,7 +55,7 @@ module "web_server" {
 }
 
 module "database_server" {
-  source = "github.com/YOUR_USERNAME/terraform-proxmox-vm"
+  source = "github.com/ShahzaibRao/terraform-proxmox-vm"
 
   name        = "db-01"
   target_node = "pve"
@@ -292,8 +292,8 @@ This module is licensed under the MIT License - see the [LICENSE](LICENSE) file 
 ## 📞 Support
 
 - 📖 Check the [examples](examples/) directory
-- 🐛 [Open an issue](https://github.com/YOUR_USERNAME/terraform-proxmox-vm/issues)
-- 💡 [Request a feature](https://github.com/YOUR_USERNAME/terraform-proxmox-vm/issues/new)
+- 🐛 [Open an issue](https://github.com/ShahzaibRao/terraform-proxmox-vm/issues)
+- 💡 [Request a feature](https://github.com/ShahzaibRao/terraform-proxmox-vm/issues/new)
 
 ---
 
